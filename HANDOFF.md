@@ -74,6 +74,8 @@ Written 2026-12-03 for whoever redesigns and redeploys the site.
 - https://kaychi.app/privacy.html, /terms.html and /data-deletion.html: these URLs go into Meta (WhatsApp Business) and Twilio forms.
   - If the new site uses other paths, keep these as pages or redirects.
   - GitHub Pages has no server-side redirects: use a small HTML page with a meta refresh and a canonical link.
+- https://kaychi.app/whatsapp-logo.png: the WhatsApp sender's profile picture (640×640, coral #ff5a3c, full bleed
+  because WhatsApp crops it to a circle). Twilio's sender profile points at this URL; keep it.
 - https://kaychi.app: salon booking sites link to it in their footer ("Kaychi ilə onlayn qeydiyyat").
 - The privacy policy lists these data processors: Meta (WhatsApp), Twilio, Google (e-mail) and the hosting provider. If the redesign adds analytics, Google Fonts, a chat widget, or forms that send data anywhere, update the privacy policy, and add a cookie consent if cookies are used.
 
