@@ -194,8 +194,12 @@ svg { display: block; }
 .d-art::before { top: 0; background: linear-gradient(#17151c, rgba(23, 21, 28, 0)); }
 .d-art::after { bottom: 0; background: linear-gradient(rgba(23, 21, 28, 0), #17151c); }
 .d .mos { position: absolute; left: 20px; top: -90px; width: 720px; height: 860px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; transform: rotate(-12deg) scale(1.1); }
-.d .colm { position: relative; display: grid; gap: 16px; align-content: start; padding-bottom: 16px; }
-@keyframes d-up { to { top: calc(-1 * var(--shift)); } }
+/* The columns glide by animating a registered custom property rather than transform itself. A transform animation
+   would be handed to the GPU as a flat picture and rotated, which blurs the text; this way the browser redraws the
+   tilted cards sharp at every fractional position, so the motion is smooth and the text stays crisp. */
+@property --y { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.d .colm { display: grid; gap: 16px; align-content: start; padding-bottom: 16px; transform: translateY(var(--y)); }
+@keyframes d-up { to { --y: calc(-1 * var(--shift)); } }
 .d .scr { background: #fff; color: #1c2230; border-radius: 14px; padding: 12px; font-size: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0, 0, 0, .35); }
 .d .scr h5 { margin: 0 0 8px; font-size: 12px; color: #6b7280; font-weight: 600; }
 .d .scr .big { font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
