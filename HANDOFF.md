@@ -58,7 +58,7 @@ Written 2026-12-03 for whoever redesigns and redeploys the site.
   - all features included
   - setup and training by us
   - the client list can be exported to Excel at any time
-- There is no registered company yet, and the legal pages say so openly. Don't invent a company name, address, tax number (VÖEN), client logos, testimonials, ratings or statistics.
+- Kaychi is run by a sole proprietor (fərdi sahibkar): İsmayılov Rüfət Fariz oğlu. The legal pages and every footer show that name (needed for Meta business verification); the owner chose not to publish the VÖEN number or the address. Don't invent a company name, client logos, testimonials, ratings or statistics.
 - Only show features the app really has:
   - online booking: each salon has its own booking site
   - WhatsApp confirmation and reminders ("Təsdiq" / "İmtina" replies)
@@ -87,6 +87,6 @@ Written 2026-12-03 for whoever redesigns and redeploys the site.
 - The redesign can start from it, but the legal pages must come from this repo.
 
 ## Open items
-- No lawyer has reviewed the legal texts. Add the company name and details once the company is registered.
+- No lawyer has reviewed the legal texts.
 - Recommended: verify kaychi.app in the GitHub account (Settings → Pages → Add a domain → one TXT record in Spaceship) so no one else can claim it on GitHub.
 - The main page is Azerbaijani only, with no share image (og:image) and no screenshots.
