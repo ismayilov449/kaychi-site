@@ -68,8 +68,7 @@ svg { display: block; }
 .w-nav { position: absolute; z-index: 20; top: 0; left: 0; right: 0; }
 .w-nav-in { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 24px; padding: 18px 32px; font-size: 14px; }
 .w-logo { display: flex; align-items: center; gap: 9px; font: 700 17px Unbounded, sans-serif; letter-spacing: -.02em; }
-.w-logo i { width: 30px; height: 30px; border-radius: 9px; background: var(--acc); display: grid; place-items: center; transform: rotate(-6deg); }
-.w-logo svg { width: 17px; height: 17px; stroke: #fff; }
+.w-logo svg { width: 30px; height: 30px; display: block; }
 .w-links { display: flex; gap: 22px; color: var(--mu); }
 .w-links a:hover { color: var(--ink); }
 .w-right { margin-left: auto; display: flex; align-items: center; gap: 16px; }

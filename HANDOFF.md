@@ -18,7 +18,7 @@ Written 2026-12-03 for whoever redesigns and redeploys the site.
   - `home.css`: the main page. The app pictures on it are drawn in HTML and CSS (sample data), not screenshots; the repeated cards are written out in full in `index.html`.
   - `styles.css`: the legal pages. Coral #ff5a3c and ink #17151c, light and dark mode via prefers-color-scheme, system fonts
   - `fonts/`: Unbounded, Onest and Caveat (latin and latin-ext), served from this site so visitors never contact Google; their OFL licences are next to them
-  - `favicon.svg`: Lucide scissors icon on a brand-coloured square
+  - `favicon.svg`: the Kaychi logo (coral square, wedge cut, two finger-ring holes); the same mark is inline in each page's header
   - `CNAME`: contains `kaychi.app`
   - `_config.yml`: keeps `README.md` and this file off the public website
   - `README.md`, `HANDOFF.md`: notes, not published on kaychi.app
