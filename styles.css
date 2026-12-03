@@ -1,28 +1,28 @@
 :root {
-  --brand: #5560d0;
-  --brand-hover: #4650bf;
-  --brand-soft: #eef0fb;
-  --brand-ink: #3c45a8;
-  --bg: #f7f8fc;
+  --brand: #ff5a3c;
+  --brand-hover: #e94a2d;
+  --brand-soft: #ffe3d6;
+  --brand-ink: #b33418;
+  --bg: #fbf3ea;
   --surface: #ffffff;
-  --ink: #1d2233;
-  --muted: #5d6478;
-  --line: #e4e7f0;
+  --ink: #17151c;
+  --muted: #5d5662;
+  --line: #eadfd3;
   --ok: #1f8a4c;
   --on-brand: #ffffff;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --brand: #8f97ef;
-    --brand-hover: #a7aef3;
-    --brand-soft: #23264a;
-    --brand-ink: #c3c8f8;
-    --bg: #12141f;
-    --surface: #1a1d2b;
-    --ink: #eceef6;
-    --muted: #a3a9bd;
-    --line: #2b2f42;
+    --brand: #ff7a5f;
+    --brand-hover: #ff9580;
+    --brand-soft: #3a211c;
+    --brand-ink: #ffb4a3;
+    --bg: #17151c;
+    --surface: #211e27;
+    --ink: #fbf3ea;
+    --muted: #b9b0a8;
+    --line: #352f3a;
     --ok: #4cc283;
     --on-brand: #12141f;
     color-scheme: dark;

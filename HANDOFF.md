@@ -3,7 +3,7 @@
 Written 2026-12-03 for whoever redesigns and redeploys the site.
 
 ## Live now
-- https://kaychi.app: a simple first version, a stand-in until the redesign. www.kaychi.app and http:// both redirect to https://kaychi.app.
+- https://kaychi.app: the redesigned main page, live since 2026-12-03 (coral and ink; the "cut line" first screen, then the slogan "Salonu dəftərlə yox, Kaychi ilə idarə edin"). www.kaychi.app and http:// both redirect to https://kaychi.app.
 - Pages:
   - `/`: main page, Azerbaijani
   - `/privacy.html`: Azerbaijani + English
@@ -12,10 +12,12 @@ Written 2026-12-03 for whoever redesigns and redeploys the site.
 
 ## Source
 - Public repo github.com/ismayilov449/kaychi-site, branch `main`, files at the root.
-- Plain HTML plus one CSS file: no build step, no JavaScript, no cookies, no analytics, no forms.
+- Plain HTML and CSS: no build step, no JavaScript, no cookies, no analytics, no forms.
 - Files:
   - `index.html`, `privacy.html`, `terms.html`, `data-deletion.html`
-  - `styles.css`: brand colour #5560d0, light and dark mode via prefers-color-scheme, system fonts
+  - `home.css`: the main page. The app pictures on it are drawn in HTML and CSS (sample data), not screenshots; the repeated cards are written out in full in `index.html`.
+  - `styles.css`: the legal pages. Coral #ff5a3c and ink #17151c, light and dark mode via prefers-color-scheme, system fonts
+  - `fonts/`: Unbounded, Onest and Caveat (latin and latin-ext), served from this site so visitors never contact Google; their OFL licences are next to them
   - `favicon.svg`: Lucide scissors icon on a brand-coloured square
   - `CNAME`: contains `kaychi.app`
   - `_config.yml`: keeps `README.md` and this file off the public website
