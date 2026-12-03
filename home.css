@@ -185,17 +185,22 @@ svg { display: block; }
 .k-x path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: k-draw 7s ease-in-out infinite; }
 @keyframes k-draw { 0%, 6% { stroke-dashoffset: 1; } 20%, 94% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
 .d-art { position: absolute; left: 450px; right: 0; top: 0; bottom: 0; }
-.d .clip { position: absolute; inset: 0; z-index: 4; }
-.d .clip.a { clip-path: inset(0 0 calc(100% - 330px) 0); }
-.d .clip.b { clip-path: inset(330px 0 0 0); }
-.d .mos { position: absolute; left: 20px; top: -90px; width: 720px; height: 860px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; transform: rotate(-12deg) scale(1.1); -webkit-mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); }
-.d .colm { display: grid; gap: 16px; align-content: start; padding-bottom: 16px; animation: d-up 40s linear infinite; }
-@keyframes d-up { to { transform: translateY(-50%); } }
-.d .scr { background: #fff; color: #1c2230; border-radius: 14px; padding: 12px; font-size: 11px; overflow: hidden; box-shadow: 0 20px 40px rgba(0, 0, 0, .35); }
-.d .scr h5 { margin: 0 0 8px; font-size: 11px; color: #6b7280; font-weight: 600; }
-.d .scr .big { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+/* plain rectangular clips and an overlay fade keep the tilted cards sharp (a mask or clip-path would turn them into a resampled picture) */
+.d .clip { position: absolute; left: 0; right: 0; z-index: 4; overflow: hidden; }
+.d .clip.a { top: 0; height: 330px; }
+.d .clip.b { top: 330px; bottom: 0; }
+.d .clip.b .mos { top: -420px; }
+.d-art::before, .d-art::after { content: ""; position: absolute; left: 0; right: 0; height: 120px; z-index: 5; pointer-events: none; }
+.d-art::before { top: 0; background: linear-gradient(#17151c, rgba(23, 21, 28, 0)); }
+.d-art::after { bottom: 0; background: linear-gradient(rgba(23, 21, 28, 0), #17151c); }
+.d .mos { position: absolute; left: 20px; top: -90px; width: 720px; height: 860px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; transform: rotate(-12deg) scale(1.1); }
+.d .colm { position: relative; display: grid; gap: 16px; align-content: start; padding-bottom: 16px; }
+@keyframes d-up { to { top: calc(-1 * var(--shift)); } }
+.d .scr { background: #fff; color: #1c2230; border-radius: 14px; padding: 12px; font-size: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0, 0, 0, .35); }
+.d .scr h5 { margin: 0 0 8px; font-size: 12px; color: #6b7280; font-weight: 600; }
+.d .scr .big { font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
 .d .kv { display: flex; justify-content: space-between; padding: 4px 0; border-top: 1px solid #eef0f4; }
-.d .scr.pp { border-radius: 4px; background: linear-gradient(90deg, transparent 24px, #f19c9c 24px 25.5px, transparent 25.5px), repeating-linear-gradient(#f6f0de 0 21px, #cbd6e6 21px 22px); color: #2c3e66; font: 600 17px/22px Caveat, cursive; padding: 3px 10px 0 32px; filter: saturate(.8); }
+.d .scr.pp { border-radius: 4px; background: linear-gradient(90deg, transparent 24px, #e8a3a3 24px 25.5px, transparent 25.5px), repeating-linear-gradient(#f3eedf 0 21px, #cdd5e2 21px 22px); color: #33405f; font: 600 17px/22px Caveat, cursive; padding: 3px 10px 0 32px; }
 .d .scr.pp div { white-space: nowrap; }
 .d .no { text-decoration: line-through; text-decoration-color: #c0392b; text-decoration-thickness: 2px; opacity: .6; }
 .d .cutl { position: absolute; left: 0; right: 0; top: 329px; height: 2px; z-index: 6; background: repeating-linear-gradient(90deg, var(--acc) 0 10px, transparent 10px 18px); box-shadow: 0 0 16px rgba(255, 90, 60, .8); }
@@ -203,7 +208,7 @@ svg { display: block; }
 .d .sc { position: absolute; z-index: 7; top: 314px; width: 34px; height: 34px; border-radius: 50%; background: var(--acc); display: grid; place-items: center; box-shadow: 0 0 20px rgba(255, 90, 60, .7); animation: d-slide 9s ease-in-out infinite alternate; }
 .d .sc svg { width: 18px; height: 18px; stroke: #fff; }
 @keyframes d-slide { from { left: 20px; } to { left: calc(100% - 70px); } }
-.d .lab { position: absolute; z-index: 7; right: 18px; font: 700 10.5px Unbounded, sans-serif; letter-spacing: .14em; }
+.d .lab { position: absolute; z-index: 7; right: 14px; font: 700 10.5px Unbounded, sans-serif; letter-spacing: .14em; background: #17151c; padding: 4px 8px 3px; border-radius: 7px; }
 .x-cal { display: grid; font-size: 10px; }
 .x-mh { text-align: center; padding: 3px 0 6px; border-bottom: 1px solid var(--wl); font-weight: 600; font-size: 10.5px; }
 .x-mh i { display: block; width: 20px; height: 20px; border-radius: 50%; margin: 0 auto 2px; background: var(--c); color: #fff; font-style: normal; font-size: 9.5px; line-height: 20px; }
