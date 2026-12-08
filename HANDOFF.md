@@ -7,14 +7,15 @@ Written 2026-12-03 for whoever redesigns and redeploys the site.
 - Pages:
   - `/`: main page, Azerbaijani
   - `/privacy.html`: Azerbaijani + English
-  - `/terms.html`: Azerbaijani
+  - `/terms.html`: Azerbaijani (section 4: weekly billing through Payriff)
+  - `/refund.html`: Azerbaijani, cancellation and refunds (added 2026-12-08 for Payriff's production review)
   - `/data-deletion.html`: Azerbaijani + English
 
 ## Source
 - Public repo github.com/ismayilov449/kaychi-site, branch `main`, files at the root.
 - Plain HTML and CSS: no build step, no JavaScript, no cookies, no analytics, no forms.
 - Files:
-  - `index.html`, `privacy.html`, `terms.html`, `data-deletion.html`
+  - `index.html`, `privacy.html`, `terms.html`, `refund.html`, `data-deletion.html`
   - `home.css`: the main page. The app pictures on it are drawn in HTML and CSS (sample data), not screenshots; the repeated cards are written out in full in `index.html`.
   - `styles.css`: the legal pages. Coral #ff5a3c and ink #17151c, light and dark mode via prefers-color-scheme, system fonts
   - `fonts/`: Unbounded, Onest and Caveat (latin and latin-ext), served from this site so visitors never contact Google; their OFL licences are next to them
@@ -58,7 +59,7 @@ Written 2026-12-03 for whoever redesigns and redeploys the site.
   - all features included
   - setup and training by us
   - the client list can be exported to Excel at any time
-- Kaychi is run by a sole proprietor (fərdi sahibkar): İsmayılov Rüfət Fariz oğlu. The legal pages and every footer show that name (needed for Meta business verification); the owner chose not to publish the VÖEN number or the address. Don't invent a company name, client logos, testimonials, ratings or statistics.
+- Kaychi is run by a sole proprietor (fərdi sahibkar): İsmayılov Rüfət Fariz oğlu. The legal pages and every footer show that name (needed for Meta business verification). Since 2026-12-08 they also show VÖEN 2007215112 (owner's choice, for Payriff's production review). The owner also chose to publish the full registered address; until they send it, the pages say "Bakı, Azərbaycan". Don't invent a company name, client logos, testimonials, ratings or statistics.
 - Only show features the app really has:
   - online booking: each salon has its own booking site
   - WhatsApp confirmation and reminders ("Təsdiq" / "İmtina" replies)
@@ -77,7 +78,7 @@ Written 2026-12-03 for whoever redesigns and redeploys the site.
 - https://kaychi.app/whatsapp-logo.png: the WhatsApp sender's profile picture (640×640, coral #ff5a3c, full bleed
   because WhatsApp crops it to a circle). Twilio's sender profile points at this URL; keep it.
 - https://kaychi.app: salon booking sites link to it in their footer ("Kaychi ilə onlayn qeydiyyat").
-- The privacy policy lists these data processors: Meta (WhatsApp), Twilio, Google (e-mail) and the hosting provider. If the redesign adds analytics, Google Fonts, a chat widget, or forms that send data anywhere, update the privacy policy, and add a cookie consent if cookies are used.
+- The privacy policy lists these data processors: Meta (WhatsApp), Twilio, Google (e-mail), Payriff (salons' card payments of the Kaychi fee) and the hosting provider. If the redesign adds analytics, Google Fonts, a chat widget, or forms that send data anywhere, update the privacy policy, and add a cookie consent if cookies are used.
 
 ## Also exists (not live)
 - A richer site was built in parallel: PR #51 in the private app repo, branch `ismayilov449/WebSite`, folder `website/`. Ask the owner for access.
