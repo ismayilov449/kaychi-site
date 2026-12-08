@@ -25,19 +25,20 @@ Written 2026-12-03 for whoever redesigns and redeploys the site.
   - `README.md`, `HANDOFF.md`: notes, not published on kaychi.app
 
 ## Hosting
-- GitHub Pages: "Deploy from a branch", `main` / root.
-- Custom domain kaychi.app, HTTPS enforced.
-- Let's Encrypt certificate issued 2026-12-03, valid until 2027-03-03. GitHub renews it automatically.
-- To redeploy: push to `main`. Pages rebuilds in about a minute. `CNAME` must stay at the root of whatever is published.
-- If the new site has a build step (Astro, Vite, the `website/` generator below), pick one:
-  - commit the built files to this repo, or
-  - set Settings → Pages → Source to "GitHub Actions" and deploy `dist/` with `actions/upload-pages-artifact` + `actions/deploy-pages`. With Actions, the custom domain comes from Settings → Pages, not from the CNAME file, so check it still says kaychi.app.
+- Since 2026-12-08: the Kaychi server (Netcup, 62.83.178.231), not GitHub Pages. GitHub Pages is turned off.
+- Caddy on that server serves kaychi.app. www.kaychi.app redirects to it. `/terms` serves `terms.html`, as GitHub Pages did.
+- To redeploy: push to `main`. Every 2 minutes the server's cron runs `scripts/ops/site-update.sh`, which lives in the private app repo. It downloads a new commit's archive from this public repo into `/srv/kaychi/www` and keeps 3 versions. Log: `/var/log/kaychi-site.log` on the server.
+- Not published: `README.md`, `HANDOFF.md`, `_config.yml` and `CNAME`. The script leaves them out.
+- The certificate is Let's Encrypt, from Caddy, renewed automatically.
+- No build step. If the site gets one (Astro, Vite, the `website/` generator below), commit the built files to this repo, or change the script.
 
 ## DNS (Spaceship → kaychi.app → Advanced DNS)
-- "Default record group", added 2026-12-03 for GitHub Pages:
-  - A @ → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
-  - AAAA @ → 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153
-  - CNAME www → ismayilov449.github.io
+- "Default record group":
+  - A @ → 62.83.178.231 (the server)
+  - CNAME www → kaychi.app
+  - A *, api, app → 62.83.178.231 (the app)
+  - TXT @ facebook-domain-verification=… (Meta). Keep it.
+  - No AAAA records: the server's web ports are IPv4 only in DNS, like the app's.
 - "Email Forwarding Free" group: MX mx1.efwd.spaceship.net and mx2.efwd.spaceship.net, plus TXT `v=spf1 include:spf.efwd.spaceship.net ~all`.
   DO NOT TOUCH these. Every @kaychi.app address (sales@, privacy@ …) forwards to the owner's mailbox through them.
 - Nameservers stay Spaceship's (launch1/launch2.spaceship.net).
@@ -45,9 +46,7 @@ Written 2026-12-03 for whoever redesigns and redeploys the site.
 
 ## Gotchas
 - `.app` domains are HTTPS-only (HSTS preload). Browsers never let you click past a certificate error, so any new host must have a valid certificate for kaychi.app before DNS is switched to it.
-- GitHub requests the certificate only if DNS already points to GitHub when the domain is saved.
-  - Check: `gh api repos/ismayilov449/kaychi-site/pages`. If `https_certificate` is null, remove the custom domain and add it back.
-  - That's how it was fixed on 2026-12-03: approved within a minute.
+- Caddy gets kaychi.app's certificate by HTTP challenge, so only once DNS points at the server. Moving hosts therefore means a minute or two of certificate errors, unless the new host can get its certificate first by DNS challenge.
 - Moving to another host (Vercel, Netlify, Cloudflare Pages): replace only the Default-group records and keep the e-mail records.
 
 ## Content facts (confirmed by the owner; keep them true)
@@ -74,7 +73,7 @@ Written 2026-12-03 for whoever redesigns and redeploys the site.
 ## Must keep working
 - https://kaychi.app/privacy.html, /terms.html and /data-deletion.html: these URLs go into Meta (WhatsApp Business) and Twilio forms.
   - If the new site uses other paths, keep these as pages or redirects.
-  - GitHub Pages has no server-side redirects: use a small HTML page with a meta refresh and a canonical link.
+  - Server-side redirects go in `deploy/Caddyfile` in the app repo (a release). Without one, use a small HTML page with a meta refresh and a canonical link.
 - https://kaychi.app/whatsapp-logo.png: the WhatsApp sender's profile picture (640×640, coral #ff5a3c, full bleed
   because WhatsApp crops it to a circle). Twilio's sender profile points at this URL; keep it.
 - https://kaychi.app: salon booking sites link to it in their footer ("Kaychi ilə onlayn qeydiyyat").
